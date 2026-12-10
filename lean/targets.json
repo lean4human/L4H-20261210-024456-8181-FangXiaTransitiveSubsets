@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-024456-8181-FangXiaTransitiveSubsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $S_n$ be the symmetric group on $\\{1,\\ldots,n\\}$ and let $A_n$ be its alternating subgroup. For $k=\\lfloor(n-2)/2\\rfloor$, call a subset $Y\\subseteq S_n$ $k$-transitive if there is a positive integer $r$ such that for every pair $P,Q$ of ordered set partitions of shape $(n-k,1^k)$, exactly $r$ permutations in $Y$ carry each block of $P$ to the corresponding block of $Q$.\n\nDoes there exist a threshold $N$ such that, for every $n\\ge N$, every $\\lfloor(n-2)/2\\rfloor$-transitive subset $Y$ of $S_n$ satisfies $Y=A_n$ or $Y=S_n$?",
+          "title": "Fang–Xia Conjecture 4.2 on transitive subsets of the symmetric group",
+          "value": "The conjecture tests whether uniform positive counts for the images of ordered tuples of about half the degree force a permutation subset to be $A_n$ or $S_n$. The paper shows that such a classification would rule out both proposed transposition tilings in sufficiently large degree."
+        },
+        "zh": {
+          "statement": "设 $S_n$ 是 $\\{1,\\ldots,n\\}$ 上的对称群，$A_n$ 是其交错群。令 $k=\\lfloor(n-2)/2\\rfloor$。若存在正整数 $r$，使得对任意两个形状为 $(n-k,1^k)$ 的有序集合划分 $P,Q$，$Y\\subseteq S_n$ 中恰有 $r$ 个置换将 $P$ 的每个块映到 $Q$ 的对应块，则称 $Y$ 为 $k$-传递子集。\n\n是否存在阈值 $N$，使得对所有 $n\\ge N$，$S_n$ 的每个 $\\lfloor(n-2)/2\\rfloor$-传递子集 $Y$ 都满足 $Y=A_n$ 或 $Y=S_n$？",
+          "title": "Fang–Xia 关于对称群传递子集的猜想 4.2",
+          "value": "本题检验长度约为置换次数一半的有序元组在置换子集作用下具有统一的正映射计数时，该子集是否必为 $A_n$ 或 $S_n$。论文说明，如果这个分类成立，就能排除充分大次数下的两种换位铺砌。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Teng Fang",
+          "Binzhou Xia"
+        ],
+        "locator": "Conjecture 4.2, p. 10. The transitivity condition is Definition 1.3 and the paragraph immediately following it, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Teng Fang and Binzhou Xia state the conjecture in arXiv:2506.00360v3. The TrureTuring contributors formalize its negation at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 in D5.S3.Combinatorics.Permutation.FangXiaTransitiveSubsets.result. The cited development gives a counterexample in every degree at least four.",
+        "revision": "26447f86906c492f718b64354c58ec99b1920ec1",
+        "sha256": "e1998c2c295aedae7056618c834272be7cc9682a72ac6f6ae41992c97d6938a3"
+      },
+      "state": "preparing",
+      "target_digest": "ff9293b14eba84095fe6a74c441d104af5eb1bc967bb5e3bbecda78a2fac6c94"
+    }
+  }
 }
