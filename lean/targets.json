@@ -24,6 +24,30 @@
           "value": "本题检验长度约为置换次数一半的有序元组在置换子集作用下具有统一的正映射计数时，该子集是否必为 $A_n$ 或 $S_n$。论文说明，如果这个分类成立，就能排除充分大次数下的两种换位铺砌。"
         }
       },
+      "review": {
+        "boundary_cases": "Taking max N 2 is equivalent in the eventual proposition and ensures ordinary subtraction and a nonempty first block. For k equal to zero only the first block remains.",
+        "correspondence": {
+          "conclusion": "The conjecture asserts equality to the alternating subgroup carrier or to the full permutation set whenever the transitivity premise holds.",
+          "correspondence": "For n at least two, (n - 2) / 2 in natural arithmetic equals the paper’s floor. Relabeling preserves the counted fibers and the count is quantified before both partitions.",
+          "definitions": "Relabel the paper’s n points as Fin n. Ordered hook blocks are finite subsets with the required sizes, disjointness and coverage, and Sends maps corresponding blocks.",
+          "hypotheses": "A common positive integer counts the permutations in a given Y carrying one partition to the other for every ordered pair of the chosen shape.",
+          "reviewer": "site-review-vqctyCNeWNLzV8pII73IUrjqA9579HNa5yE4nOZmP1M",
+          "scope": "The target covers the full Conjecture 4.2. The tiling assertions in Conjecture 4.1 and the extremal Question 4.7 have their own source locations.",
+          "source_statement": "Page 10 of arXiv:2506.00360v3 gives Conjecture 4.2 for all sufficiently large n. Page 2 gives the definition of partition transitivity and the hook specialization."
+        },
+        "dependencies": "The fixed target uses the imported Mathlib finite sets, finite cardinality and alternating group. The separately prepared disproof imports the fixed TrureTuring declaration.",
+        "domains": "Threshold and degree are natural numbers. At each degree n, the subsets are sets of permutations of Fin n and the partitions are ordered hook partitions on Fin n.",
+        "evidence": {
+          "audit_sha256": "a1b2fdd8d6c78e4053f7b9455b9d49c7a3f180a27c4b83f3e4770e804316b8f0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8d46f7cded1e7b526777ff79d39f370d8844485e9531469d813accf910d50a4e"
+        },
+        "nonvacuity": "Every degree at least two admits the hook partitions, and each ordered pair has a positive uniform number of completions in the full symmetric group.",
+        "preparer": "site-publication-26447f86906c492f718b64354c58ec99b1920ec1",
+        "reviewer": "site-review-vqctyCNeWNLzV8pII73IUrjqA9579HNa5yE4nOZmP1M",
+        "source_sha256": "e1998c2c295aedae7056618c834272be7cc9682a72ac6f6ae41992c97d6938a3",
+        "target_digest": "ff9293b14eba84095fe6a74c441d104af5eb1bc967bb5e3bbecda78a2fac6c94"
+      },
       "source": {
         "authors": [
           "Teng Fang",
@@ -35,7 +59,7 @@
         "revision": "26447f86906c492f718b64354c58ec99b1920ec1",
         "sha256": "e1998c2c295aedae7056618c834272be7cc9682a72ac6f6ae41992c97d6938a3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ff9293b14eba84095fe6a74c441d104af5eb1bc967bb5e3bbecda78a2fac6c94"
     }
   }

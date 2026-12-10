@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $S_n$ be the symmetric group on $\\{1,\\ldots,n\\}$ and let $A_n$ be its alternating subgroup.",
+      "id": "permutation-subsets",
+      "lean_fragment": "∀ Y : Set (Equiv.Perm (Fin n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A partition of shape $(n-k,1^k)$ consists of a first block of size $n-k$ followed by $k$ singleton blocks, with pairwise disjoint blocks whose union is $\\{1,\\ldots,n\\}$.",
+      "id": "ordered-hook-partition",
+      "lean_fragment": "structure FangXiaHookPartition (n k : ℕ) where\n  head : Finset (Fin n)\n  singletonBlock : Fin k → Finset (Fin n)\n  head_card : head.card = n - k\n  head_nonempty : head.Nonempty\n  singleton_card : ∀ i, (singletonBlock i).card = 1\n  head_disjoint : ∀ i, Disjoint head (singletonBlock i)\n  singletons_disjoint : ∀ ⦃i j⦄, i ≠ j → Disjoint (singletonBlock i) (singletonBlock j)\n  cover : ∀ a, a ∈ head ∨ ∃ i, a ∈ singletonBlock i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "carry each block of $P$ to the corresponding block of $Q$.",
+      "id": "corresponding-block-images",
+      "lean_fragment": "def FangXiaHookPartition.Sends {n k : ℕ} (g : Equiv.Perm (Fin n))\n    (source target : FangXiaHookPartition n k) : Prop :=\n  source.head.map g.toEmbedding = target.head ∧\n    ∀ i, (source.singletonBlock i).map g.toEmbedding = target.singletonBlock i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "if there is a positive integer $r$ such that for every pair $P,Q$ of ordered set partitions of shape $(n-k,1^k)$, exactly $r$ permutations in $Y$ carry each block of $P$ to the corresponding block of $Q$.",
+      "id": "uniform-positive-count",
+      "lean_fragment": "(∃ r : ℕ, 0 < r ∧ ∀ source target : FangXiaHookPartition n ((n - 2) / 2),\n      Nat.card {g : Equiv.Perm (Fin n) // g ∈ Y ∧ FangXiaHookPartition.Sends g source target} = r) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a threshold $N$ such that, for every $n\\ge N$, every $\\lfloor(n-2)/2\\rfloor$-transitive subset $Y$ of $S_n$",
+      "id": "eventual-degree-and-floor",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ Y : Set (Equiv.Perm (Fin n)),\n    (∃ r : ℕ, 0 < r ∧ ∀ source target : FangXiaHookPartition n ((n - 2) / 2),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-transitive subset $Y$ of $S_n$ satisfies $Y=A_n$ or $Y=S_n$?",
+      "id": "alternating-or-symmetric",
+      "lean_fragment": "Y = (alternatingGroup (Fin n) : Set (Equiv.Perm (Fin n))) ∨ Y = Set.univ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26447f86906c492f718b64354c58ec99b1920ec1",
+  "reading": {
+    "en": {
+      "contribution": "The formal target specifies the classification for arbitrary permutation subsets. It states transitivity as a common positive count of permutations sending one ordered hook partition to another.",
+      "credit": "Teng Fang and Binzhou Xia state Conjecture 4.2 in the cited version. They credit W. J. Martin and B. E. Sagan for Definition 1.3. TrureTuring contributors provide the separate formal disproof.",
+      "motivation": "Corollary 1.6 and Theorem 1.7 force any partner in either transposition tiling to have the prescribed transitivity. The paper uses this fact to motivate the classification of such subsets in sufficiently large degree.",
+      "statement": "Let $S_n$ be the symmetric group on $\\{1,\\ldots,n\\}$ and let $A_n$ be its alternating subgroup. For $k=\\lfloor(n-2)/2\\rfloor$, call a subset $Y\\subseteq S_n$ $k$-transitive if there is a positive integer $r$ such that for every pair $P,Q$ of ordered set partitions of shape $(n-k,1^k)$, exactly $r$ permutations in $Y$ carry each block of $P$ to the corresponding block of $Q$.\n\nDoes there exist a threshold $N$ such that, for every $n\\ge N$, every $\\lfloor(n-2)/2\\rfloor$-transitive subset $Y$ of $S_n$ satisfies $Y=A_n$ or $Y=S_n$?",
+      "title": "Fang–Xia Conjecture 4.2 on transitive subsets of the symmetric group"
+    },
+    "zh": {
+      "contribution": "Lean 命题对任意置换子集陈述该分类，并用有序钩形划分之间的置换计数表达传递性。对给定子集的每一对划分均要求同一正计数。",
+      "credit": "Teng Fang 与 Binzhou Xia 在所引版本提出猜想 4.2。论文将定义 1.3 归于 W. J. Martin 和 B. E. Sagan。TrureTuring 贡献者给出了形式化否证。",
+      "motivation": "论文借推论 1.6 与定理 1.7 指出，两种换位铺砌的搭档都必须具有指定的传递性，由此提出充分大次数下的子集分类猜想。",
+      "statement": "设 $S_n$ 是 $\\{1,\\ldots,n\\}$ 上的对称群，$A_n$ 是其交错群。令 $k=\\lfloor(n-2)/2\\rfloor$。若存在正整数 $r$，使得对任意两个形状为 $(n-k,1^k)$ 的有序集合划分 $P,Q$，$Y\\subseteq S_n$ 中恰有 $r$ 个置换将 $P$ 的每个块映到 $Q$ 的对应块，则称 $Y$ 为 $k$-传递子集。\n\n是否存在阈值 $N$，使得对所有 $n\\ge N$，$S_n$ 的每个 $\\lfloor(n-2)/2\\rfloor$-传递子集 $Y$ 都满足 $Y=A_n$ 或 $Y=S_n$？",
+      "title": "Fang–Xia 关于对称群传递子集的猜想 4.2"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-024456-8181-FangXiaTransitiveSubsets",
+  "review_scope": {
+    "boundary_cases": "Taking max N 2 is equivalent in the eventual proposition and ensures ordinary subtraction and a nonempty first block. For k equal to zero only the first block remains.",
+    "correspondence": {
+      "conclusion": "The conjecture asserts equality to the alternating subgroup carrier or to the full permutation set whenever the transitivity premise holds.",
+      "correspondence": "For n at least two, (n - 2) / 2 in natural arithmetic equals the paper’s floor. Relabeling preserves the counted fibers and the count is quantified before both partitions.",
+      "definitions": "Relabel the paper’s n points as Fin n. Ordered hook blocks are finite subsets with the required sizes, disjointness and coverage, and Sends maps corresponding blocks.",
+      "hypotheses": "A common positive integer counts the permutations in a given Y carrying one partition to the other for every ordered pair of the chosen shape.",
+      "reviewer": "site-review-vqctyCNeWNLzV8pII73IUrjqA9579HNa5yE4nOZmP1M",
+      "scope": "The target covers the full Conjecture 4.2. The tiling assertions in Conjecture 4.1 and the extremal Question 4.7 have their own source locations.",
+      "source_statement": "Page 10 of arXiv:2506.00360v3 gives Conjecture 4.2 for all sufficiently large n. Page 2 gives the definition of partition transitivity and the hook specialization."
+    },
+    "dependencies": "The fixed target uses the imported Mathlib finite sets, finite cardinality and alternating group. The separately prepared disproof imports the fixed TrureTuring declaration.",
+    "domains": "Threshold and degree are natural numbers. At each degree n, the subsets are sets of permutations of Fin n and the partitions are ordered hook partitions on Fin n.",
+    "nonvacuity": "Every degree at least two admits the hook partitions, and each ordered pair has a positive uniform number of completions in the full symmetric group.",
+    "preparer": "site-publication-26447f86906c492f718b64354c58ec99b1920ec1",
+    "reviewer": "site-review-vqctyCNeWNLzV8pII73IUrjqA9579HNa5yE4nOZmP1M",
+    "source_sha256": "e1998c2c295aedae7056618c834272be7cc9682a72ac6f6ae41992c97d6938a3",
+    "target_digest": "ff9293b14eba84095fe6a74c441d104af5eb1bc967bb5e3bbecda78a2fac6c94"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Teng Fang",
+      "Binzhou Xia"
+    ],
+    "locator": "Conjecture 4.2, p. 10. The transitivity condition is Definition 1.3 and the paragraph immediately following it, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Teng Fang and Binzhou Xia state the conjecture in arXiv:2506.00360v3. The TrureTuring contributors formalize its negation at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 in D5.S3.Combinatorics.Permutation.FangXiaTransitiveSubsets.result. The cited development gives a counterexample in every degree at least four.",
+    "revision": "26447f86906c492f718b64354c58ec99b1920ec1",
+    "sha256": "e1998c2c295aedae7056618c834272be7cc9682a72ac6f6ae41992c97d6938a3"
+  },
+  "source_digest": "e1998c2c295aedae7056618c834272be7cc9682a72ac6f6ae41992c97d6938a3",
+  "sources": {
+    "README.md": {
+      "sha256": "e1998c2c295aedae7056618c834272be7cc9682a72ac6f6ae41992c97d6938a3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.BooleanAlgebra\nimport Mathlib.GroupTheory.SpecificGroups.Alternating\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- An ordered set partition of hook shape, with the large block first. -/\nstructure FangXiaHookPartition (n k : ℕ) where\n  head : Finset (Fin n)\n  singletonBlock : Fin k → Finset (Fin n)\n  head_card : head.card = n - k\n  head_nonempty : head.Nonempty\n  singleton_card : ∀ i, (singletonBlock i).card = 1\n  head_disjoint : ∀ i, Disjoint head (singletonBlock i)\n  singletons_disjoint : ∀ ⦃i j⦄, i ≠ j → Disjoint (singletonBlock i) (singletonBlock j)\n  cover : ∀ a, a ∈ head ∨ ∃ i, a ∈ singletonBlock i\n\n/-- A permutation carries each source block to the corresponding target block. -/\ndef FangXiaHookPartition.Sends {n k : ℕ} (g : Equiv.Perm (Fin n))\n    (source target : FangXiaHookPartition n k) : Prop :=\n  source.head.map g.toEmbedding = target.head ∧\n    ∀ i, (source.singletonBlock i).map g.toEmbedding = target.singletonBlock i\n\n/-- Fang–Xia Conjecture 4.2 with the common positive multiplicity of Definition 1.3. -/\ndef wishpool_target_prop : Prop :=\n  ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ Y : Set (Equiv.Perm (Fin n)),\n    (∃ r : ℕ, 0 < r ∧ ∀ source target : FangXiaHookPartition n ((n - 2) / 2),\n      Nat.card {g : Equiv.Perm (Fin n) // g ∈ Y ∧ FangXiaHookPartition.Sends g source target} = r) →\n    Y = (alternatingGroup (Fin n) : Set (Equiv.Perm (Fin n))) ∨ Y = Set.univ\n",
+    "state": "preparing",
+    "target_digest": "ff9293b14eba84095fe6a74c441d104af5eb1bc967bb5e3bbecda78a2fac6c94"
+  },
+  "target_id": "proposition"
+}
